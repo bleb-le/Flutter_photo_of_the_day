@@ -1,17 +1,64 @@
-# photo_of_the_day_belyaeva
+# Лабораторная работа №8
+## Асинхронность в Dart и Flutter. Создание приложения «Фото дня»
 
-A new Flutter project.
+### 1. Описание проекта
 
-## Getting Started
+В данной лабораторной работе разработано приложение «Фото дня» на языке программирования Dart с использованием Flutter
 
-This project is a starting point for a Flutter application.
+Приложение позволяет загружать случайные фотографии собачек и пейзажей!
 
-A few resources to get you started if this is your first Flutter project:
+### 2. Информация об авторе
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Имя: ВИКТОРИЯ.
+- Группа: ИСП-241
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 3. Стек и версии
+
+- Flutter: 3.50.0
+- Dart: 3.13.2
+- Платформа: Web (Chrome)
+- Пакет: http
+
+### 4. Скриншот приложения
+
+![собачка](img/step2_belyaeva.png)
+
+### 5. Как запустить
+
+## Запуск
+
+1.   `git clone https://github.com/bleb-le/Flutter_photo_of_the_day`
+
+2.   `cd photo_of_the_day_belyaeva`
+
+3.   `flutter pub get`
+
+4.   `flutter run -d chrome`
+
+### 6. Что изучили
+
+1. использование `Future<T>` для работы с асинхронными операциями
+2. использование `async` и `await`
+3. обработка ошибок с помощью `try/catch`
+
+### 7. Ответы на контрольные вопросы
+
+**1. Что такое Future<T>? Чем отличается от обычного возвращаемого значения?**
+
+`Future<T>` - объект, который представляет результат асинхронной операции, который будет получен в будущем, в отличие от обычного значения, результат Future становится доступен после завершения операции
+
+**2. Что делает await? Блокирует ли он весь поток выполнения?**
+
+`await` приостанавливает выполнение асинхронной функции до завершения Future. при этом весь поток выполнения не блокируется, поэтому интерфейс приложения продолжает работать
+
+**3. Зачем setState() вызывается дважды в _fetchPhoto()?**
+
+первый вызов устанавливает состояние загрузки и показывает индикатор, второй вызов завершает загрузку и обновляет интерфейс, отображая фотографию или сообщение об ошибке
+
+**4. Почему кнопке передаётся _fetchPhoto без скобок, а не _fetchPhoto()?**
+
+без скобок передаётся ссылка на функцию! благодаря этому функция вызывается при нажатии на кнопку, а не сразу при построении интерфейса
+
+**5. Чем Image.network() отличается от Image.asset()?**
+
+`Image.network()` загружает изображение по интернет-ссылке. `Image.asset()` отображает изображение, которое хранится в ресурсах проекта
